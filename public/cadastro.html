@@ -163,6 +163,10 @@
             `⚠️ Oops..! <br>
             (Preencha todos os campos!)`;
             
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
+
             return;
         }
 
@@ -173,6 +177,10 @@
             `⚠️ Oops..! <br>
             (Selecione uma cor!)`;
             
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
+
             return;
         }
 
@@ -184,6 +192,10 @@
             mensagem_erro.innerHTML = 
             `⚠️ Oops..! <br>
             (Email inválido!)`;
+
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
 
             return;
         }
@@ -197,6 +209,10 @@
             `⚠️ Oops..! <br>
             (Tamanho de senha inválido!)`;
 
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
+
             return;
         }
 
@@ -206,6 +222,10 @@
             mensagem_erro.innerHTML = 
             `⚠️ Oops..! <br>
             (Utilize pelo menos uma letra maiúscula e minúscula na senha!)`;
+
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
 
             return;
         } 
@@ -225,6 +245,10 @@
             `⚠️ Oops..! <br>
             (Utilize pelo menos um caractere especial na senha!)`;
 
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
+
             return;
         }
         // (!) inverte o valor booleano para entrar ou nao no if
@@ -239,6 +263,10 @@
             mensagem_erro.innerHTML = 
             `⚠️ Oops..! <br>
             (As duas senhas precisam ser iguais!)`;
+
+            setTimeout(function () {
+            document.getElementById("cardErro").style.display = "none";
+            }, 5000);
 
             return;
         } 

@@ -146,6 +146,10 @@
                     `⚠️ Oops..! <br>
                     (Usuário e/ou senha inválido(s)!)`;
 
+                setTimeout(function () {
+                document.getElementById("cardErro").style.display = "none";
+                }, 5000);
+
                 resposta.text().then(texto => {
                     console.error(texto);
                     finalizarAguardar(texto);
