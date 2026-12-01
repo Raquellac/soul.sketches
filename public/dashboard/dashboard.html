@@ -185,19 +185,21 @@
     };
 
     // Função que retorna o hexadecimal da cor informada pelo nome, usada nas fatias dos graficos
+    // É a ponte entre a cor do banco e o código hexadecimal
     function obterCor(corNome) {
         return cores[corNome] || corNome;
     }
 
+    //utilizo dessa função para especificar os itens aqui, de acordo com o que vier do bd
     function atualizarGraficoEscolhas(dados) {
-    graficoEscolha.data.labels = dados.map(function (item) { return item.cor; });
-    graficoEscolha.data.datasets[0].data = dados.map(function (item) { return item.percentual; });
-    graficoEscolha.data.datasets[0].backgroundColor = dados.map(function (item) { return obterCor(item.cor); });
+    graficoEscolha.data.labels = dados.map(function (item) { return item.cor; }); //rótulos
+    graficoEscolha.data.datasets[0].data = dados.map(function (item) { return item.percentual; }); //dados - percentual
+    graficoEscolha.data.datasets[0].backgroundColor = dados.map(function (item) { return obterCor(item.cor); }); //cor da fatia
     graficoEscolha.update();
 }
 
-    function buscarEscolhas() { //ERRO QUE PAREI NO DIA 22/11/2026
-    fetch('/dashboard/graficoEscolha')
+    function buscarEscolhas() { 
+    fetch('/dashboard/graficoEscolha') //aqui o nosso querido FETCH "escondido"
         .then(function (resposta) { return resposta.json(); })
         .then(function (dados) { atualizarGraficoEscolhas(dados); })
         .catch(function (error) { console.error(`Erro na obtenção das escolhas: ${error.message}`); });
@@ -213,7 +215,7 @@
 
     // Busca as identificacoes por cor e atualiza o grafico de identificacao
     function buscarIdentificacoes() {
-        fetch('/dashboard/graficoIdentificacao')
+        fetch('/dashboard/graficoIdentificacao') //aqui o nosso querido FETCH "escondido"
             .then(function (resposta) { return resposta.json(); })
             .then(function (dados) { atualizarGraficoIdentificacoes(dados); })
             .catch(function (error) { console.error(`Erro na obtenção das identificacoes: ${error.message}`); });
