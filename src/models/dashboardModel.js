@@ -8,7 +8,7 @@ function graficoEscolha() {
             ROUND(
                 COUNT(*) * 100.0 / (SELECT COUNT(*) FROM usuario),
                 2
-            ) AS percentual
+            ) AS percentual 
         FROM usuario
         GROUP BY cor
         ORDER BY quantidade DESC;
@@ -26,7 +26,8 @@ function graficoIdentificacao() {
                 2
             ) AS percentual
         FROM formulario
-        GROUP BY mais;
+        GROUP BY mais
+        ORDER BY quantidade DESC;
     `;
     return database.executar(instrucaoSql);
 }
